@@ -1,0 +1,18 @@
+
+# Godot generated editor cache
+.godot/
+
+# Imported and temporary files
+.import/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Exported builds
+/builds/
