@@ -1,32 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/aircraft/aircraft_controller.gd" id="1_controller"]
+[ext_resource type="Texture2D" path="res://assets/aircraft/player_aircraft.png" id="2_aircraft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aircraft"]
-size = Vector2(58, 26)
+size = Vector2(78, 28)
 
 [node name="Aircraft" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_controller")
 
-[node name="Fuselage" type="Polygon2D" parent="."]
-color = Color(0.69, 0.72, 0.67, 1)
-polygon = PackedVector2Array(-28, -5, -13, -9, 17, -6, 29, 0, 17, 6, -13, 9, -28, 5)
-
-[node name="UpperWing" type="Polygon2D" parent="."]
-color = Color(0.42, 0.48, 0.42, 1)
-polygon = PackedVector2Array(-9, -5, 2, -20, 12, -19, 8, -5, 3, 0)
-
-[node name="LowerWing" type="Polygon2D" parent="."]
-color = Color(0.42, 0.48, 0.42, 1)
-polygon = PackedVector2Array(-9, 5, 2, 20, 12, 19, 8, 5, 3, 0)
-
-[node name="Tail" type="Polygon2D" parent="."]
-color = Color(0.34, 0.39, 0.35, 1)
-polygon = PackedVector2Array(-24, -4, -19, -12, -13, -11, -14, -3, -14, 3, -13, 11, -19, 12, -24, 4)
-
-[node name="Cockpit" type="Polygon2D" parent="."]
-color = Color(0.22, 0.36, 0.43, 1)
-polygon = PackedVector2Array(-5, -5, 7, -4, 13, 0, 7, 4, -5, 5, -9, 0)
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_aircraft")
+hframes = 4
+frame = 0
+texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_aircraft")

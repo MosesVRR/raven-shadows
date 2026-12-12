@@ -1,15 +1,15 @@
 extends Node2D
 class_name ScrollingScenery
 
-## Moves decorative scenery from right to left to create the side-scrolling effect.
+## Loops two adjacent landscape sprites to create continuous side-scrolling flight.
 
-@export_range(0.0, 300.0, 5.0) var scroll_speed: float = 55.0
-@export var wrap_distance: float = 900.0
-@export var left_wrap_limit: float = -140.0
+@export_range(0.0, 160.0, 1.0) var scroll_speed: float = 24.0
+@export var segment_width: float = 640.0
+
 
 func _process(delta: float) -> void:
 	for element in get_children():
-		if element is Node2D:
+		if element is Sprite2D:
 			element.position.x -= scroll_speed * delta
-			if element.position.x < left_wrap_limit:
-				element.position.x += wrap_distance
+			if element.position.x <= -segment_width / 2.0:
+				element.position.x += segment_width * 2.0

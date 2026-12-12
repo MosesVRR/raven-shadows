@@ -1,22 +1,34 @@
-# Raven Shadows
+# Raven Shadows — Visual Foundation 0.2
 
-A 2D side-scrolling aircraft action game inspired by the visual atmosphere and gameplay of the original Raven project.
+A 2D fixed-direction side-scrolling aircraft prototype inspired by the atmosphere of the original Raven project.
 
-## Current development baseline
+## Baseline
 
-- Engine: Godot 4.7
-- Rendering: GL Compatibility
+- Engine target: Godot 4.7
+- Renderer: GL Compatibility
 - Design viewport: 640 × 360
-- Initial control model: fixed-direction side-scrolling flight; the aircraft faces right while the scenery scrolls left.
+- Flight model: aircraft faces right; the landscape scrolls left.
+- Visual direction: restrained 1990s-era pixel-art palette and crisp nearest-neighbour textures.
 
 ## Run
 
-Open `project.godot` in Godot 4.7 and run the project (F6 for the current main scene or F5 after setting the main scene in Project Settings).
+Open `project.godot` in Godot 4.7 and press **F5**.
 
 ## Controls
 
-- Arrow keys: move the aircraft in four directions.
+- Arrow keys: move the aircraft up, down, left and right.
+- The aircraft remains facing right while the landscape scrolls from right to left.
 
-## Current prototype
+## Included in this visual pass
 
-The project currently contains a placeholder aircraft silhouette, basic screen-bounded movement, and simple scrolling background elements. These are temporary greybox assets intended to validate the gameplay foundation before detailed pixel-art assets, weapons, enemies, and levels are added.
+- A generated four-frame aircraft sprite sheet with a rotating propeller.
+- A custom low-resolution pixel-art landscape, scaled with nearest-neighbour filtering.
+- Two adjacent background segments that loop continuously.
+- A minimal period-inspired flight status strip.
+- A rectangular aircraft collision shape and configurable movement/animation values.
+
+## Notes
+
+This is still a visual and movement prototype. It is not a faithful recreation of original game assets, aircraft specifications, levels or combat yet. The aircraft art is newly generated placeholder art and should be treated as provisional until we establish the exact reference sprite and palette.
+
+The project has not been executed in the Godot editor in this environment. Please test locally before committing this version.
