@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_aircraft"]
+[ext_resource type="Script" path="res://scripts/systems/scrolling_scenery.gd" id="2_scenery"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Sky" type="Polygon2D" parent="."]
+color = Color(0.17, 0.23, 0.27, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="DistantHaze" type="Polygon2D" parent="."]
+position = Vector2(0, 245)
+color = Color(0.25, 0.31, 0.31, 0.55)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 115, 0, 115)
+
+[node name="Scenery" type="Node2D" parent="."]
+script = ExtResource("2_scenery")
+scroll_speed = 42.0
+
+[node name="CloudA" type="Polygon2D" parent="Scenery"]
+position = Vector2(410, 76)
+color = Color(0.43, 0.49, 0.48, 0.42)
+polygon = PackedVector2Array(-36, 4, -29, -4, -16, -7, -7, -14, 8, -12, 17, -5, 30, -4, 37, 3, 30, 8, -28, 9)
+
+[node name="CloudB" type="Polygon2D" parent="Scenery"]
+position = Vector2(760, 145)
+color = Color(0.38, 0.45, 0.45, 0.35)
+polygon = PackedVector2Array(-43, 3, -34, -5, -19, -7, -8, -13, 9, -10, 20, -4, 36, -3, 43, 4, 34, 9, -34, 9)
+
+[node name="CloudC" type="Polygon2D" parent="Scenery"]
+position = Vector2(1080, 48)
+color = Color(0.43, 0.49, 0.48, 0.38)
+polygon = PackedVector2Array(-30, 3, -22, -5, -10, -7, 0, -12, 15, -9, 23, -3, 31, 3, 24, 8, -24, 8)
+
+[node name="Aircraft" parent="." instance=ExtResource("1_aircraft")]
+position = Vector2(150, 180)
