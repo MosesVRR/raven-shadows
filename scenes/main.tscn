@@ -1,51 +1,51 @@
-[gd_scene format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_aircraft"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/flight_landscape.png" id="2_landscape"]
-[ext_resource type="Script" path="res://scripts/systems/scrolling_scenery.gd" id="3_scenery"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/topdown_terrain.png" id="2"]
+[ext_resource type="Script" path="res://scripts/systems/vertical_scrolling.gd" id="3"]
 
 [node name="Main" type="Node2D"]
 
-[node name="Scenery" type="Node2D" parent="."]
-script = ExtResource("3_scenery")
-scroll_speed = 24.0
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("3")
+scroll_speed = 54.0
 
-[node name="LandscapeA" type="Sprite2D" parent="Scenery"]
+[node name="TerrainSegmentA" type="Sprite2D" parent="Terrain"]
 position = Vector2(320, 180)
-texture = ExtResource("2_landscape")
+texture = ExtResource("2")
 texture_filter = 1
 
-[node name="LandscapeB" type="Sprite2D" parent="Scenery"]
-position = Vector2(960, 180)
-texture = ExtResource("2_landscape")
+[node name="TerrainSegmentB" type="Sprite2D" parent="Terrain"]
+position = Vector2(320, -180)
+texture = ExtResource("2")
 texture_filter = 1
 
-[node name="Aircraft" parent="." instance=ExtResource("1_aircraft")]
-position = Vector2(154, 176)
+[node name="Aircraft" parent="." instance=ExtResource("1")]
+position = Vector2(320, 285)
 z_index = 5
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="TopPanel" type="ColorRect" parent="HUD"]
+[node name="TopBar" type="ColorRect" parent="HUD"]
 offset_right = 640.0
-offset_bottom = 22.0
-color = Color(0.055, 0.09, 0.105, 0.88)
+offset_bottom = 24.0
+color = Color(0.035, 0.055, 0.05, 0.94)
 
 [node name="Title" type="Label" parent="HUD"]
-offset_left = 12.0
+offset_left = 10.0
 offset_top = 3.0
-offset_right = 180.0
-offset_bottom = 21.0
-theme_override_colors/font_color = Color(0.78, 0.82, 0.72, 1)
+offset_right = 230.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.82, 0.82, 0.68, 1)
 theme_override_font_sizes/font_size = 11
-text = "RAVEN  /  FLIGHT 01"
+text = "RAPTOR  /  SECTOR 01"
 
-[node name="Status" type="Label" parent="HUD"]
-offset_left = 492.0
+[node name="Readout" type="Label" parent="HUD"]
+offset_left = 465.0
 offset_top = 3.0
-offset_right = 628.0
-offset_bottom = 21.0
-theme_override_colors/font_color = Color(0.72, 0.78, 0.68, 1)
+offset_right = 630.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.79, 0.83, 0.68, 1)
 theme_override_font_sizes/font_size = 10
-text = "ENGINE  READY"
+text = "GUNS  READY"
 horizontal_alignment = 2

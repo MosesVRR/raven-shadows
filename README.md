@@ -1,34 +1,31 @@
-# Raven Shadows — Visual Foundation 0.2
+# Raptor-inspired Top-Down Flight Prototype
 
-A 2D fixed-direction side-scrolling aircraft prototype inspired by the atmosphere of the original Raven project.
+A small top-down vertical-scrolling shooter prototype built in Godot. This is a new, original placeholder implementation inspired by the perspective and broad arcade-shooter conventions of the 1994 game *Raptor: Call of the Shadows*. It does not include extracted original game assets.
 
-## Baseline
-
-- Engine target: Godot 4.7
+## Engine
+- Project baseline: Godot 4.7-compatible project settings
 - Renderer: GL Compatibility
-- Design viewport: 640 × 360
-- Flight model: aircraft faces right; the landscape scrolls left.
-- Visual direction: restrained 1990s-era pixel-art palette and crisp nearest-neighbour textures.
-
-## Run
-
-Open `project.godot` in Godot 4.7 and press **F5**.
+- Viewport: 640 × 360
 
 ## Controls
+- Arrow keys or WASD: move
+- Space: fire
 
-- Arrow keys: move the aircraft up, down, left and right.
-- The aircraft remains facing right while the landscape scrolls from right to left.
+## Current prototype
+- Top-down aircraft sprite, nose pointing upward
+- Four-frame exhaust/prop animation
+- Vertical terrain scrolling
+- Basic twin projectile firing
+- Simple period-inspired HUD
 
-## Included in this visual pass
+## Run
+Open `project.godot` in Godot and press F5.
 
-- A generated four-frame aircraft sprite sheet with a rotating propeller.
-- A custom low-resolution pixel-art landscape, scaled with nearest-neighbour filtering.
-- Two adjacent background segments that loop continuously.
-- A minimal period-inspired flight status strip.
-- A rectangular aircraft collision shape and configurable movement/animation values.
+## Important
+This is a visual/gameplay foundation, not a complete recreation. Terrain and aircraft artwork are original placeholder pixel art. Test locally before committing.
 
-## Notes
-
-This is still a visual and movement prototype. It is not a faithful recreation of original game assets, aircraft specifications, levels or combat yet. The aircraft art is newly generated placeholder art and should be treated as provisional until we establish the exact reference sprite and palette.
-
-The project has not been executed in the Godot editor in this environment. Please test locally before committing this version.
+## Visual pass 0.4
+- Replaced the placeholder aircraft with original four-frame pixel-art artwork.
+- Aircraft remains top-down and nose-up; exhaust glow varies across frames.
+- Sprite sheet uses four horizontal frames (48 × 64 pixels each).
+- The art is original and inspired by the era/style, not extracted from Raptor.
