@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/aircraft/aircraft_controller.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/aircraft/player_topdown_sheet.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/aircraft/raptor_interceptor.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(26, 42)
@@ -22,7 +22,7 @@ polygon = PackedVector2Array(0, -29, 5, -16, 22, -3, 23, 5, 9, 2, 5, 17, 10, 24,
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2")
-hframes = 4
+scale = Vector2(0.043, 0.052)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

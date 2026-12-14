@@ -53,3 +53,22 @@ This is an original interpretation of the reference, not extracted game art. The
 - Set the project feature version to Godot 4.8 and changed stretch aspect to `keep` so the 16:9 composition is preserved when the window size differs.
 
 The visual direction intentionally prioritizes crisp pixel clusters, a limited palette and readable silhouettes over modern effects. This is an original interpretation inspired by the era, not extracted Raptor artwork.
+
+## Vertical slice 0.7 — flight deck to sortie
+
+The project now opens on an original industrial hangar illustration and follows a complete first-sortie flow:
+- Opening transmission, pilot rating selection, hangar, pilot log and flight computer.
+- Three sector presentations with coastal, inland and frontier scrolling backdrops.
+- Supply depot purchases for cannon upgrades and megabombs; pilot data can be saved with the hangar button or F2.
+- Playable vertical-scrolling missions with three fighter classes, hostile aimed shots, a boss encounter, score, aircraft, damage grace time and a return-to-hangar result.
+- Original synthesized menu, hangar and combat loops plus firing, impact, bomb and menu cues.
+- New original hangar and interceptor art. The earlier placeholder art remains in the asset folder but is no longer used for the player or launcher.
+
+### Current controls
+- Move: Arrow keys or WASD
+- Fire: Space
+- Megabomb: X
+- Menus: Arrow keys, Enter and Escape; mouse clicks also work
+- Save pilot in the hangar: F2
+
+The initial playable route is the Bravo coastal operation. Tango and Outer Regions use their own backdrops and briefing text; the campaign still reuses the current fighter and boss set across all three. The window scales for desktop use while keeping the original low-resolution pixel-art presentation.

@@ -1,12 +1,16 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/ocean_segment_a.png" id="2_ocean_a"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/ocean_segment_b.png" id="3_ocean_b"]
 [ext_resource type="Script" path="res://scripts/systems/vertical_scrolling.gd" id="4_scroll"]
 [ext_resource type="Texture2D" path="res://assets/environment/coastal_props.png" id="5_props"]
+[ext_resource type="Script" path="res://scripts/systems/arcade_game.gd" id="6_game"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/topdown_terrain.png" id="7_terrain"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/flight_landscape.png" id="8_sky"]
 
 [node name="Main" type="Node2D"]
+script = ExtResource("6_game")
 
 [node name="World" type="Node2D" parent="."]
 
@@ -37,6 +41,38 @@ position = Vector2(475, 245)
 texture = ExtResource("5_props")
 region_enabled = true
 region_rect = Rect2(64, 0, 64, 64)
+texture_filter = 1
+
+[node name="Terrain" type="Node2D" parent="World"]
+visible = false
+script = ExtResource("4_scroll")
+scroll_speed = 38.0
+segment_height = 360.0
+
+[node name="TerrainA" type="Sprite2D" parent="World/Terrain"]
+position = Vector2(320, 180)
+texture = ExtResource("7_terrain")
+texture_filter = 1
+
+[node name="TerrainB" type="Sprite2D" parent="World/Terrain"]
+position = Vector2(320, -180)
+texture = ExtResource("7_terrain")
+texture_filter = 1
+
+[node name="Outer" type="Node2D" parent="World"]
+visible = false
+script = ExtResource("4_scroll")
+scroll_speed = 38.0
+segment_height = 360.0
+
+[node name="OuterA" type="Sprite2D" parent="World/Outer"]
+position = Vector2(320, 180)
+texture = ExtResource("8_sky")
+texture_filter = 1
+
+[node name="OuterB" type="Sprite2D" parent="World/Outer"]
+position = Vector2(320, -180)
+texture = ExtResource("8_sky")
 texture_filter = 1
 
 [node name="RockClusterA" type="Sprite2D" parent="World/Ocean"]
@@ -112,6 +148,25 @@ offset_top = 36.0
 offset_right = 618.0
 offset_bottom = 108.0
 color = Color(0.69, 0.49, 0.23, 0.95)
+
+[node name="GameOver" type="Label" parent="HUD"]
+visible = false
+offset_left = 160.0
+offset_top = 155.0
+offset_right = 480.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(1, 0.75, 0.48, 1)
+theme_override_font_sizes/font_size = 21
+text = "MISSION FAILED"
+horizontal_alignment = 1
+
+[node name="BombFlash" type="ColorRect" parent="HUD"]
+visible = false
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(1, 0.88, 0.62, 1)
+mouse_filter = 2
+z_index = 10
 
 [node name="HullLabel" type="Label" parent="HUD"]
 offset_left = 584.0
