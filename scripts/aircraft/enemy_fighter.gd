@@ -12,6 +12,23 @@ signal destroyed(points: int)
 var age: float = 0.0
 var fire_clock: float = 0.8
 var entry_x: float
+var weave := 22.0
+var phase := 0.0
+var volley := 0
+
+func set_airframe(texture: Texture2D) -> void:
+	var sprite := $Sprite as Sprite2D
+	sprite.texture = texture
+	sprite.scale = Vector2(2, 2)
+	$Shadow.visible = false
+	var shadow := sprite.duplicate() as Sprite2D
+	shadow.modulate = Color(0.01, 0.04, 0.09, 0.5)
+	shadow.position = Vector2(-21, 17)
+	add_child(shadow)
+	move_child(shadow, 0)
+	var hitbox := RectangleShape2D.new()
+	hitbox.size = texture.get_size() * Vector2(1.7, 1.5)
+	$CollisionShape2D.shape = hitbox
 
 func _ready() -> void:
 	collision_layer = 4
@@ -25,9 +42,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	age += delta
 	position.y += flight_speed * delta
-	position.x = entry_x + sin(age * 1.7) * 22.0
+	position.x = entry_x + sin(age * 1.7 + phase) * weave
 	if is_boss:
-		position.y = minf(position.y, 70.0)
+		position.x = entry_x + sin(age * 0.86) * 156
+		position.y = minf(position.y, 82 + 22 * sin(age * 1.5))
 	fire_clock -= delta
 	if fire_clock <= 0.0:
 		fire_clock = fire_interval * randf_range(0.8, 1.3)
@@ -37,7 +55,11 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if hull <= 0 or position.y < 14:
+		return
 	hull -= amount
+	modulate = Color(2.3, 1.6, 1.2)
+	create_tween().tween_property(self, "modulate", Color.WHITE, 0.09)
 	if hull <= 0:
 		destroyed.emit(score_value)
 		queue_free()
@@ -45,30 +67,25 @@ func take_damage(amount: int) -> void:
 
 func fire_at_player() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null:
+	# Keep shots clear of the HUD and give the pilot time to react.
+	if player == null or position.y < 35 or position.y > 330:
 		return
-	var shot := Area2D.new()
-	shot.name = "EnemyShot"
-	shot.collision_layer = 8
-	shot.collision_mask = 2
-	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 4.0
-	shape.shape = circle
-	shot.add_child(shape)
-	var glow := Polygon2D.new()
-	glow.color = Color(1.0, 0.28, 0.12)
-	glow.polygon = PackedVector2Array([-3, -3, 3, -3, 3, 3, -3, 3])
-	shot.add_child(glow)
-	shot.set_script(ENEMY_SHOT_SCRIPT)
-	shot.set("velocity", (player.global_position - global_position).normalized() * 150.0)
-	shot.body_entered.connect(func(body: Node2D) -> void:
-		if body.has_method("take_damage"):
-			body.take_damage()
-		shot.queue_free()
-	)
-	shot.global_position = global_position + Vector2(0, 12)
-	get_tree().current_scene.add_child(shot)
+	var origin := global_position + Vector2(0, 12)
+	if origin.distance_to(player.global_position) < 90.0:
+		return
+	volley += 1
+	var count := 1
+	if is_boss:
+		count = 5 if hull < 90 else 3
+	for i in count:
+		var shot := ENEMY_SHOT_SCRIPT.new()
+		var lane := i - (count - 1) * 0.5
+		shot.position = origin + Vector2(lane * 16, 0)
+		var aim := origin.direction_to(player.global_position)
+		if is_boss and volley % 2 == 0:
+			aim = Vector2.DOWN
+		shot.velocity = aim.rotated(lane * 0.23) * (128.0 if is_boss else 150.0)
+		get_tree().current_scene.add_child(shot)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -76,4 +93,4 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage()
 
 
-const ENEMY_SHOT_SCRIPT: Script = preload("res://scripts/projectiles/enemy_shot.gd")
+const ENEMY_SHOT_SCRIPT = preload("res://scripts/projectiles/enemy_shot.gd")

@@ -26,7 +26,7 @@ func load_pilot() -> void:
 	sector = str(config.get_value("pilot", "sector", sector))
 	last_mission_score = int(config.get_value("pilot", "last_mission_score", last_mission_score))
 
-func save_pilot() -> void:
+func save_pilot() -> Error:
 	var config := ConfigFile.new()
 	config.set_value("pilot", "credits", credits)
 	config.set_value("pilot", "weapon_tier", weapon_tier)
@@ -35,7 +35,7 @@ func save_pilot() -> void:
 	config.set_value("pilot", "difficulty_factor", difficulty_factor)
 	config.set_value("pilot", "sector", sector)
 	config.set_value("pilot", "last_mission_score", last_mission_score)
-	config.save("user://raven_pilot.cfg")
+	return config.save("user://raven_pilot.cfg")
 
 func can_buy(price: int) -> bool:
 	return credits >= price

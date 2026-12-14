@@ -1,6 +1,17 @@
 extends Node
 
 const SAMPLE_RATE := 22050
+const RUN = preload("res://assets/audio/coastal_run.wav")
+const EFFECTS := {
+	"cannon": preload("res://assets/audio/cannon.wav"),
+	"launch": preload("res://assets/audio/launch.wav"),
+	"blast": preload("res://assets/audio/blast.wav"),
+	"approach": preload("res://assets/audio/approach.wav"),
+	"touchdown": preload("res://assets/audio/touchdown.wav"),
+	"pickup": preload("res://assets/audio/pickup.wav"),
+	"alarm": preload("res://assets/audio/alarm.wav")
+}
+var voices := {}
 
 var music_player: AudioStreamPlayer
 var current_track := ""
@@ -11,12 +22,40 @@ func _ready() -> void:
 	music_player.volume_db = -17.0
 	music_player.bus = "Master"
 	add_child(music_player)
+	var track := RUN.duplicate() as AudioStreamWAV
+	track.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	track.loop_end = roundi(track.get_length() * track.mix_rate)
+	track_cache["combat"] = track
+	for key in EFFECTS:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = EFFECTS[key]
+		voice.max_polyphony = 3 if key == "blast" else 1
+		add_child(voice)
+		voices[key] = voice
+
+
+func play_effect(key: String, pitch := 1.0) -> void:
+	var voice: AudioStreamPlayer = voices[key]
+	voice.volume_db = -11 if key == "blast" else -7
+	voice.pitch_scale = pitch
+	voice.play()
+
+
+func stop_all() -> void:
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			child.stop()
 
 
 func set_track(track_name: String) -> void:
 	if current_track == track_name:
 		return
 	current_track = track_name
+	if track_name == "landing":
+		music_player.stop()
+		play_effect("approach")
+		return
+	voices["approach"].stop()
 	if not track_cache.has(track_name):
 		track_cache[track_name] = _make_track(track_name)
 	music_player.stream = track_cache[track_name]
@@ -28,7 +67,7 @@ func play_ui() -> void:
 
 
 func play_shot() -> void:
-	_play_tone(360.0, 115.0, 0.055, 0.055)
+	play_effect("cannon")
 
 
 func play_hit() -> void:
@@ -36,7 +75,7 @@ func play_hit() -> void:
 
 
 func play_bomb() -> void:
-	_play_tone(95.0, 34.0, 0.5, 0.28)
+	play_effect("blast", 0.62)
 
 
 func _play_tone(start_hz: float, end_hz: float, seconds: float, volume: float) -> void:
