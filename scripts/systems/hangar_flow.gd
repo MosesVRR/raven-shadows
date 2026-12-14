@@ -6,6 +6,7 @@ var current_screen: String = "title"
 var return_screen: String = "title"
 var screen_layer: Control
 var cutscene_page: int = 0
+var focus_target: String = ""
 
 func _ready() -> void:
 	screen_layer = $ScreenLayer
@@ -44,27 +45,37 @@ func _show_screen(screen_name: String) -> void:
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	screen_layer.add_child(panel)
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 10)
-	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_right", 8)
+	margin.add_theme_constant_override("margin_top", 8)
+	margin.add_theme_constant_override("margin_bottom", 8)
 	panel.add_child(margin)
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 6)
+	stack.add_theme_constant_override("separation", 4)
 	margin.add_child(stack)
 	_add_title(stack, _screen_title(screen_name))
 	_add_rule(stack)
 	_add_screen_content(stack, screen_name)
 	var footer := Label.new()
 	footer.text = "ARROWS SELECT   ENTER CONFIRM   ESC BACK"
-	footer.add_theme_font_size_override("font_size", 8)
+	footer.add_theme_font_size_override("font_size", 7)
 	footer.add_theme_color_override("font_color", Color(0.58, 0.64, 0.58))
-	footer.position = Vector2(20, view_size.y - 17)
+	footer.position = Vector2(20, view_size.y - 12)
 	screen_layer.add_child(footer)
+	var first_button: Button
+	var desired_focus := focus_target
+	if desired_focus.is_empty() and screen_name == "pilot_setup":
+		desired_focus = PilotData.difficulty
+	focus_target = ""
 	for item in stack.get_children():
 		if item is Button and not item.disabled:
-			item.grab_focus()
-			break
+			if first_button == null:
+				first_button = item
+			if item.text == desired_focus:
+				item.grab_focus()
+				return
+	if first_button != null:
+		first_button.grab_focus()
 
 
 func _add_screen_content(stack: VBoxContainer, screen_name: String) -> void:
@@ -171,6 +182,7 @@ func _weapon_name() -> String:
 func _set_difficulty(rating: String, factor: float) -> void:
 	PilotData.difficulty = rating
 	PilotData.difficulty_factor = factor
+	focus_target = "ENTER FLIGHT DECK"
 	_show_screen("pilot_setup")
 
 
@@ -223,7 +235,7 @@ func _make_button(title: String) -> Button:
 	var button := Button.new()
 	button.text = title
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(0, 27)
+	button.custom_minimum_size = Vector2(0, 25)
 	button.focus_mode = Control.FOCUS_ALL
 	button.add_theme_font_size_override("font_size", 11)
 	var normal := StyleBoxFlat.new()

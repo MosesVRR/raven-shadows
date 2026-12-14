@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 
 func fire_weapon() -> void:
 	SoundEffects.play_shot()
-	var damage := [1, 2, 3][clampi(weapon_tier, 0, 2)]
+	var damage: int = [1, 2, 3][clampi(weapon_tier, 0, 2)]
 	if weapon_tier == 0:
 		_spawn_bullet(Vector2(-8, -19), damage)
 		_spawn_bullet(Vector2(8, -19), damage)
